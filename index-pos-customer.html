@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS & Customer Experience</title>
+    <link rel="stylesheet" href="css/pos-customer-style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>SuperShop Management System</h1>
+        <p>POS & Customer Experience</p>
+    </header>
+
+
+    <nav>
+        <a href="index-pos-customer.html">Overview</a>
+        <a href="smart-pos.html">Smart POS</a>
+        <a href="loyalty-rewards.html">Loyalty Rewards</a>
+        <a href="product-wishlist.html">Product Wishlist</a>
+
+        <a href="index.html" class="logout-btn">Logout</a>
+    </nav>
+
+    <main>
+        <h2>Customer Dashboard</h2>
+
+        <!-- Customer Login -->
+        <section class="card">
+            <h3>Customer Login</h3>
+
+            <form onsubmit="return loginCustomer()">
+                <label for="loginEmail">Email:</label>
+                <input type="email" id="loginEmail" required>
+
+                <label for="loginPassword">Password:</label>
+                <input type="password" id="loginPassword" required>
+
+                <button type="submit">Login</button>
+                <button type="button" id="logoutButton" onclick="logoutCustomer()" style="display:none;">
+                    Logout
+                </button>
+            </form>
+
+            <!-- <p id="loginMessage"></p>
+            <p>Demo Login: customer@gmail.com / 12345678</p> -->
+        </section>
+
+        <section class="card">
+            <h3>Welcome to SuperShop</h3>
+            <p>Manage products, customers, sales and loyalty rewards.</p>
+        </section>
+
+        <!-- Customer Registration -->
+        <section class="card">
+            <h3>Customer Registration</h3>
+
+            <form id="customerForm" method="get" onsubmit="return validateForm()">
+                <fieldset>
+                    <legend>Customer Information</legend>
+
+                    <table>
+                        <tr>
+                            <td><label for="customerName">Full Name:</label></td>
+                            <td>
+                                <input type="text" id="customerName" name="customerName">
+                                <span id="nameError" class="error"></span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><label for="customerEmail">Email:</label></td>
+                            <td>
+                                <input type="email" id="customerEmail" name="customerEmail">
+                                <span id="emailError" class="error"></span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><label for="customerPassword">Password:</label></td>
+                            <td>
+                                <input type="password" id="customerPassword">
+                                <span id="passwordError" class="error"></span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><label for="confirmPassword">Confirm Password:</label></td>
+                            <td>
+                                <input type="password" id="confirmPassword">
+                                <span id="confirmError" class="error"></span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><label for="customerAge">Age:</label></td>
+                            <td>
+                                <input type="number" id="customerAge" name="customerAge" min="13" max="100">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><label for="joinDate">Joining Date:</label></td>
+                            <td>
+                                <input type="date" id="joinDate" name="joinDate">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><label for="visitTime">Preferred Visit Time:</label></td>
+                            <td>
+                                <input type="time" id="visitTime" name="visitTime">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><label for="phone">Phone:</label></td>
+                            <td>
+                                <input type="tel" id="phone" name="phone">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Membership:</td>
+                            <td>
+                                <label>
+                                    <input type="radio" name="membership" value="Silver"> Silver
+                                </label>
+                                <label>
+                                    <input type="radio" name="membership" value="Gold"> Gold
+                                </label>
+                                <label>
+                                    <input type="radio" name="membership" value="Platinum"> Platinum
+                                </label>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><label for="customerType">Customer Type:</label></td>
+                            <td>
+                                <select id="customerType" name="customerType">
+                                    <option value="">Select Type</option>
+                                    <option value="Regular">Regular</option>
+                                    <option value="Premium">Premium</option>
+                                </select>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><label for="message">Address:</label></td>
+                            <td>
+                                <textarea id="message" name="message"></textarea>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Terms:</td>
+                            <td>
+                                <label>
+                                    <input type="checkbox" id="terms" onchange="checkTerms()">
+                                    I agree to the terms and conditions.
+                                </label>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <p>
+                        <input type="submit" id="registerButton" value="Register" disabled>
+                        <input type="reset" value="Reset">
+                    </p>
+                </fieldset>
+            </form>
+        </section>
+
+        <section class="card">
+            <h3>Notice Board</h3>
+            <div class="notice-board">
+                <p>New products are available in SuperShop.</p>
+                <p>Check your loyalty points regularly.</p>
+                <p>Special offers are available for members.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SuperShop Management System</p>
+    </footer>
+
+    <script src="js/pos-customer-script.js"></script>
+
+</body>
+
+</html>

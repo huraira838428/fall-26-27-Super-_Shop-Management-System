@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart POS</title>
+    <link rel="stylesheet" href="css/pos-customer-style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>SuperShop Management System</h1>
+        <p>Smart POS & Digital Receipt</p>
+    </header>
+
+
+    <nav>
+        <a href="index-pos-customer.html">Overview</a>
+        <a href="smart-pos.html">Smart POS</a>
+        <a href="loyalty-rewards.html">Loyalty Rewards</a>
+        <a href="product-wishlist.html">Product Wishlist</a>
+
+        <a href="index.html" class="logout-btn">Logout</a>
+    </nav>
+
+
+    <main>
+        <h2>Smart POS</h2>
+
+        <section class="card">
+            <h3>Search Products</h3>
+            <input type="text" id="posSearch" placeholder="Search product..." onkeyup="searchProducts()">
+
+            <div id="posProducts" class="product-grid">
+
+                <div class="product-card" name="posProduct">
+                    <h3>Premium Rice</h3>
+                    <p>Price: ৳80</p>
+                    <button onclick="addToCart('Premium Rice', 80)">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <div class="product-card" name="posProduct">
+                    <h3>Mineral Water</h3>
+                    <p>Price: ৳20</p>
+                    <button onclick="addToCart('Mineral Water', 20)">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <div class="product-card" name="posProduct">
+                    <h3>Potato Chips</h3>
+                    <p>Price: ৳30</p>
+                    <button onclick="addToCart('Potato Chips', 30)">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <div class="product-card" name="posProduct">
+                    <h3>Fresh Milk</h3>
+                    <p>Price: ৳90</p>
+                    <button onclick="addToCart('Fresh Milk', 90)">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <div class="product-card" name="posProduct">
+                    <h3>Bananas</h3>
+                    <p>Price: ৳40</p>
+                    <button onclick="addToCart('Bananas', 40)">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <div class="product-card" name="posProduct">
+                    <h3>Dish Soap</h3>
+                    <p>Price: ৳60</p>
+                    <button onclick="addToCart('Dish Soap', 60)">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Shopping Cart</h3>
+            <div id="cartLines"></div>
+
+            <p>Subtotal: <span id="cartSubtotal">৳0</span></p>
+            <p>Total: <span id="cartTotal">৳0</span></p>
+
+            <label for="paymentMethod">Payment Method:</label>
+            <select id="paymentMethod" onchange="changePayment()">
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+                <option value="Mobile Banking">Mobile Banking</option>
+            </select>
+
+            <p id="paymentMessage"></p>
+
+            <button id="checkoutButton" onclick="checkout()">
+                Complete Checkout
+            </button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SuperShop Management System</p>
+    </footer>
+
+    <script src="js/pos-customer-script.js"></script>
+</body>
+
+</html>
