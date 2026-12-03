@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Task Tracker | SuperShop</title>
+
+    <link rel="stylesheet" href="css/manager-style.css">
+
+    <script src="js/common.js" defer></script>
+    <script src="js/employee-tracker.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>SuperShop Management Suite</h1>
+        <p>Employee Task Management System</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="manager.html">Manager</a>
+        <a href="employee-tracker.html">Employee Tracker</a>
+        <a href="profit-analyzer.html">Profit Analyzer</a>
+        <a href="sales-dashboard.html">Sales Dashboard</a>
+
+        <button type="button" class="logout-btn" onclick="logout()">Logout</button>
+    </nav>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <h2>Employee Task Tracker</h2>
+            <p>Assign and monitor employee activities.</p>
+        </section>
+
+        <section class="card">
+            <h3>Assign New Task</h3>
+
+            <form id="taskForm" onsubmit="return validateTaskForm()">
+
+                <fieldset>
+                    <legend>Task Information</legend>
+
+                    <label for="employeeName">Employee Name:</label>
+                    <input type="text" id="employeeName" placeholder="Enter employee name" required>
+                    <span id="employeeError" class="error"></span>
+
+                    <label for="taskName">Task Name:</label>
+                    <input type="text" id="taskName" placeholder="Enter task name" required>
+                    <span id="taskError" class="error"></span>
+
+                    <label for="taskDate">Deadline:</label>
+                    <input type="date" id="taskDate" required>
+
+                    <label for="priority">Priority:</label>
+                    <select id="priority" required>
+                        <option value="">Select Priority</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+
+                    <label for="taskSection">Department:</label>
+                    <select id="taskSection" required>
+                        <option value="">Select Department</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Inventory">Inventory</option>
+                        <option value="Billing">Billing</option>
+                        <option value="Customer Service">Customer Service</option>
+                    </select>
+
+                    <label for="taskDescription">Description:</label>
+                    <textarea id="taskDescription" placeholder="Enter task details"></textarea>
+
+                    <label>
+                        <input type="checkbox" id="taskAgreement">
+                        I confirm that the task information is correct.
+                    </label>
+
+                    <button type="submit" id="addTaskBtn">
+                        Add Task
+                    </button>
+
+                    <button type="reset">Reset</button>
+
+                </fieldset>
+            </form>
+        </section>
+
+        <section class="card">
+            <h3>Task Summary</h3>
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <h4>Total Tasks</h4>
+                    <p id="totalTasks">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h4>Pending Tasks</h4>
+                    <p id="pendingTasks">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h4>Completed Tasks</h4>
+                    <p id="completedTasks">0</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Employee Task Records</h3>
+
+            <label for="searchTask">Search Task:</label>
+            <input type="text" id="searchTask" placeholder="Search employee or task">
+
+            <label for="statusFilter">Filter Status:</label>
+            <select id="statusFilter">
+                <option value="All">All Tasks</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+            </select>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Task</th>
+                            <th>Deadline</th>
+                            <th>Priority</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="taskTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Store Notice Board</h3>
+
+            <div class="notice-board">
+
+                <div class="notice">
+                    <h4>Important Notice</h4>
+                    <p>Complete all assigned tasks before the deadline.</p>
+                </div>
+
+                <div class="notice">
+                    <h4>Inventory Reminder</h4>
+                    <p>Check low-stock products regularly.</p>
+                </div>
+
+                <div class="notice">
+                    <h4>Employee Reminder</h4>
+                    <p>Update task status after completion.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 SuperShop Management System</p>
+    </footer>
+
+</body>
+
+</html>

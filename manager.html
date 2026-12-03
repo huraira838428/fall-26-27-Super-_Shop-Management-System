@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager | SuperShop</title>
+    <link rel="stylesheet" href="css/manager-style.css">
+    <script src="js/common.js" defer></script>
+    <script src="js/manager.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>SuperShop Management Suite</h1>
+        <p>Manager Dashboard</p>
+    </header>
+
+    <nav>
+        <a href="manager.html">Manager</a>
+        <a href="employee-tracker.html">Employee Tracker</a>
+        <a href="profit-analyzer.html">Profit Analyzer</a>
+        <a href="sales-dashboard.html">Sales Dashboard</a>
+        <button type="button" onclick="logout()">Logout</button>
+    </nav>
+
+    <main>
+
+        <section class="card">
+            <h2>Dashboard Overview</h2>
+
+            <table>
+                <tr>
+                    <th>Total Employees</th>
+                    <th>Total Sales</th>
+                    <th>Total Revenue</th>
+                </tr>
+                <tr>
+                    <td id="totalEmployees">0</td>
+                    <td id="totalSales">0</td>
+                    <td id="totalRevenue">0</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>Employee Registration</h2>
+
+            <form id="employeeForm" onsubmit="return addEmployee()">
+
+                <fieldset>
+                    <legend>Employee Information</legend>
+
+                    <label for="employeeId">Employee ID:</label>
+                    <input type="text" id="employeeId" required>
+
+                    <label for="managerEmployeeName">Name:</label>
+                    <input type="text" id="managerEmployeeName" required>
+
+                    <label for="employeeEmail">Email:</label>
+                    <input type="email" id="employeeEmail" required>
+
+                    <label for="employeePhone">Phone:</label>
+                    <input type="tel" id="employeePhone" required>
+
+                    <label for="joiningDate">Joining Date:</label>
+                    <input type="date" id="joiningDate" required>
+
+                    <label for="employeeDepartment">Department:</label>
+                    <select id="employeeDepartment" required>
+                        <option value="">Select Department</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Inventory">Inventory</option>
+                        <option value="Management">Management</option>
+                    </select>
+
+                    <p>Employment Type:</p>
+                    <input type="radio" name="employmentType" value="Full-time" required>
+                    Full-time
+
+                    <input type="radio" name="employmentType" value="Part-time">
+                    Part-time
+
+                    <label for="employeePassword">Password:</label>
+                    <input type="password" id="employeePassword" required>
+
+                    <label for="confirmPassword">Confirm Password:</label>
+                    <input type="password" id="confirmPassword" required>
+
+                    <input type="checkbox" id="termsCheckbox" onchange="checkTerms()">
+                    <label for="termsCheckbox">I agree to the terms</label>
+
+                    <p id="employeeFormError"></p>
+
+                    <button type="submit" id="registerBtn" disabled>
+                        Register
+                    </button>
+
+                    <button type="reset">Reset</button>
+
+                </fieldset>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Employee Records</h2>
+
+            <label for="searchEmployee">Search Employee:</label>
+            <input type="text" id="searchEmployee" onkeyup="searchEmployees()">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                    </tr>
+                </thead>
+
+                <tbody id="employeeTableBody">
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>Performance Analysis</h2>
+
+            <form onsubmit="return calculatePerformance()">
+
+                <label for="target">Target:</label>
+                <input type="number" id="target" min="1" required>
+
+                <label for="achieved">Achieved:</label>
+                <input type="number" id="achieved" min="0" required>
+
+                <button type="submit">Calculate</button>
+
+            </form>
+
+            <p id="performanceResult"></p>
+        </section>
+
+        <section class="card">
+            <h2>Management Notice Board</h2>
+
+            <div class="notice-board">
+                <p>Check daily sales reports.</p>
+                <p>Monitor employee tasks.</p>
+                <p>Update inventory records.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SuperShop Management System</p>
+    </footer>
+
+</body>
+
+</html>
