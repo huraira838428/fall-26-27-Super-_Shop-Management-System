@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit Analyzer | SuperShop</title>
+
+    <link rel="stylesheet" href="css/manager-style.css">
+
+    <script src="js/common.js" defer></script>
+    <script src="js/profit-analyzer.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>SuperShop Management Suite</h1>
+        <p>Profit and Sales Analysis</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="manager.html">Manager</a>
+        <a href="employee-tracker.html">Employee Tracker</a>
+        <a href="profit-analyzer.html">Profit Analyzer</a>
+        <a href="sales-dashboard.html">Sales Dashboard</a>
+
+        <button type="button" class="logout-btn" onclick="logout()">Logout</button>
+    </nav>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <h2>Profit and Sales Analyzer</h2>
+            <p>Calculate store revenue, cost and profit.</p>
+        </section>
+
+        <section class="card">
+            <h3>Product Profit Calculation</h3>
+
+            <form id="profitForm" onsubmit="return calculateProfit()">
+
+                <fieldset>
+                    <legend>Product Information</legend>
+
+                    <label for="productName">Product Name:</label>
+                    <input type="text" id="productName" placeholder="Enter product name" required>
+                    <span id="productNameError" class="error"></span>
+
+                    <label for="productCategory">Product Category:</label>
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">Food</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Personal Care">Personal Care</option>
+                        <option value="Household">Household</option>
+                        <option value="Others">Others</option>
+                    </select>
+
+                    <label for="buyingPrice">Buying Price (৳):</label>
+                    <input type="number" id="buyingPrice" min="0.01" step="0.01" placeholder="Enter buying price"
+                        required>
+
+                    <label for="sellingPrice">Selling Price (৳):</label>
+                    <input type="number" id="sellingPrice" min="0.01" step="0.01" placeholder="Enter selling price"
+                        required>
+
+                    <label for="quantity">Quantity Sold:</label>
+                    <input type="number" id="quantity" min="1" max="10000" placeholder="Enter quantity" required>
+
+                    <label for="analysisDate">Analysis Date:</label>
+                    <input type="date" id="analysisDate" required>
+
+                    <label for="analysisTime">Analysis Time:</label>
+                    <input type="time" id="analysisTime">
+
+                    <p id="profitError" class="error"></p>
+
+                    <button type="submit">
+                        Calculate Profit
+                    </button>
+
+                    <button type="reset">Reset</button>
+
+                </fieldset>
+
+            </form>
+        </section>
+
+        <section class="card">
+            <h3>Profit Analysis Results</h3>
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <h4>Total Revenue</h4>
+                    <p id="totalRevenue">৳0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h4>Total Cost</h4>
+                    <p id="totalCost">৳0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h4>Net Profit</h4>
+                    <p id="netProfit">৳0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h4>Profit Margin</h4>
+                    <p id="profitMargin">0%</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Profit Records</h3>
+
+            <label for="searchProfit">Search Product:</label>
+            <input type="text" id="searchProfit" placeholder="Search product name">
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Buying Price</th>
+                            <th>Selling Price</th>
+                            <th>Quantity</th>
+                            <th>Revenue</th>
+                            <th>Cost</th>
+                            <th>Profit</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="profitTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Profit Analysis Notice</h3>
+
+            <div class="notice-board">
+
+                <div class="notice">
+                    <h4>Profit Reminder</h4>
+                    <p>Compare buying and selling prices before calculating profit.</p>
+                </div>
+
+                <div class="notice">
+                    <h4>Business Reminder</h4>
+                    <p>Monitor product costs to maintain profitability.</p>
+                </div>
+
+                <div class="notice">
+                    <h4>Stock Reminder</h4>
+                    <p>Maintain sufficient stock of profitable products.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 SuperShop Management System</p>
+    </footer>
+
+</body>
+
+</html>
