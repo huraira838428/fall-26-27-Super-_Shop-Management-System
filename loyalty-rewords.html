@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Loyalty & Rewards</title>
+    <link rel="stylesheet" href="css/pos-customer-style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>SuperShop Management System</h1>
+        <p>Customer Loyalty & Rewards</p>
+    </header>
+
+    <nav>
+        <a href="index-pos-customer.html">Overview</a>
+        <a href="smart-pos.html">Smart POS</a>
+        <a href="loyalty-rewards.html">Loyalty Rewards</a>
+        <a href="product-wishlist.html">Product Wishlist</a>
+    </nav>
+
+    <main>
+        <h2>Customer Loyalty & Rewards</h2>
+
+        <section class="card">
+            <h3>Membership Statistics</h3>
+            <p>Total Members: 850</p>
+            <p>Total Points: 25600</p>
+            <p>Rewards Redeemed: 120</p>
+        </section>
+
+        <section class="card">
+            <h3>Customer Membership Details</h3>
+
+            <input type="text" id="customerSearch" placeholder="Search customer..." onkeyup="searchCustomers()">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer ID</th>
+                        <th>Customer Name</th>
+                        <th>Membership</th>
+                        <th>Loyalty Points</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="customerTable">
+                    <tr>
+                        <td>101</td>
+                        <td>Rahim</td>
+                        <td>Gold</td>
+                        <td>1200</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>102</td>
+                        <td>Karim</td>
+                        <td>Silver</td>
+                        <td>800</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>103</td>
+                        <td>Sumaiya</td>
+                        <td>Platinum</td>
+                        <td>2500</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>104</td>
+                        <td>Nusrat</td>
+                        <td>Gold</td>
+                        <td>1500</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>105</td>
+                        <td>Hasan</td>
+                        <td>Silver</td>
+                        <td>600</td>
+                        <td>Active</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h3>Membership Plans</h3>
+            <p>Silver: 5% Reward</p>
+            <p>Gold: 10% Reward</p>
+            <p>Platinum: 15% Reward</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SuperShop Management System</p>
+    </footer>
+
+    <script src="js/pos-customer-script.js"></script>
+</body>
+
+</html>

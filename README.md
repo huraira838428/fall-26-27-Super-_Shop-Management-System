@@ -1,3 +1,5 @@
+# fall-26-27-super_shop_management_system
+CSC 3215 group project: Super Shop Management System
 # Super Shop Management System
 
 A front-end learning project built with HTML5, CSS3 and JavaScript. It follows the same beginner-friendly patterns as the supplied reference code: arrays of objects, functions, `if` / `switch`, loops, form validation, DOM access, `innerHTML`, and simple CSS classes.
