@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Control | Super Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+    <header class="top-header">
+        <a href="overview.html" class="brand"><span class="brand-mark">S</span><span>SUPER<span class="brand-light">SHOP</span></span></a>
+        <div class="header-right">
+            <span class="header-status"><span class="status-dot"></span> System online</span>
+            <div class="profile-chip"><span class="profile-avatar">A</span><span><strong>Admin</strong><small>Administrator</small></span></div>
+            <button type="button" class="logout-btn" onclick="logout()">Log out <span aria-hidden="true">↗</span></button>
+        </div>
+    </header>
+    <div class="dashboard-shell">
+        <aside class="sidebar">
+            <div class="sidebar-label">WORKSPACE</div>
+            <a href="overview.html" class="nav-item nav-item-link "><span class="nav-icon">▦</span> Overview</a>
+            <a href="access-control.html" class="nav-item nav-item-link active"><span class="nav-icon">♙</span> Access Control</a>
+            <a href="activity-log.html" class="nav-item nav-item-link "><span class="nav-icon">◷</span> Activity Log</a>
+            <div class="sidebar-bottom"><div class="sidebar-help-icon">?</div><div><strong>Need help?</strong><small>Contact system support</small></div></div>
+        </aside>
+        <main class="main-content">
+            <div class="page-heading-row"><div><p class="eyebrow">PEOPLE & PERMISSIONS</p><h1>Access Control</h1><p class="muted">Manage system users, roles and account status.</p></div><span class="date-chip">♙ User management</span></div>
+            <div class="access-layout">
+                <article class="panel user-form-panel">
+                    <div class="panel-title"><div><h3 id="userFormTitle">Add new user</h3><p>Create an account or update an existing one</p></div></div>
+                    <div id="userMessage" class="message" role="status"></div>
+                    <form id="userForm" onsubmit="return saveUser()">
+                        <div class="form-group"><label for="userName">Full name</label><input type="text" id="userName" placeholder="Enter full name"><span class="error" id="userNameError"></span></div>
+                        <div class="form-group"><label for="userUsername">Username</label><input type="text" id="userUsername" placeholder="Choose a username"><span class="error" id="userUsernameError"></span></div>
+                        <div class="form-group"><label for="userEmail">Email address</label><input type="email" id="userEmail" placeholder="name@example.com"><span class="error" id="userEmailError"></span></div>
+                        <div class="form-group"><label for="userPassword">Password</label><input type="password" id="userPassword" placeholder="At least 8 characters"><span class="error" id="userPasswordError"></span></div>
+                        <div class="form-group"><label for="userRole">User role</label><select id="userRole"><option value="">Select a role</option><option value="Admin">Admin</option><option value="Manager">Manager</option><option value="Store Manager">Store Manager</option><option value="POS-Customer">POS-Customer</option></select><span class="error" id="userRoleError"></span></div>
+                        <div class="form-group"><label for="userStatus">Account status</label><select id="userStatus"><option value="Active">Active</option><option value="Pending">Pending</option><option value="Blocked">Blocked</option></select></div>
+                        <div class="form-buttons"><button type="submit" class="btn btn-primary" id="userSaveButton">Add user</button><button type="button" class="btn btn-light" onclick="resetUserForm()">Clear</button></div>
+                    </form>
+                </article>
+                <article class="panel users-panel">
+                    <div class="panel-title"><div><h3>System users</h3><p>Accounts with access to this workspace</p></div><span class="count-pill" id="userCount">0 users</span></div>
+                    <div class="search-bar"><input type="text" id="userSearch" name="user-search-field" placeholder="Search name, username or email" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none"><select id="userRoleFilter" onchange="renderUsers()"><option value="All">All roles</option><option value="Admin">Admin</option><option value="Manager">Manager</option><option value="Store Manager">Store Manager</option><option value="POS-Customer">POS-Customer</option></select><select id="userStatusFilter" onchange="renderUsers()"><option value="All">All status</option><option value="Active">Active</option><option value="Pending">Pending</option><option value="Blocked">Blocked</option></select></div>
+                    <div class="table-wrapper"><table class="data-table users-table"><thead><tr><th>USER</th><th>ROLE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="userTableBody"></tbody></table></div>
+                    <p class="table-footnote">Tip: use Edit to change a user's details or Block to disable an account.</p>
+                </article>
+            </div>
+            <p class="prototype-note">Access Control is a front-end demonstration. It does not provide server-side authentication or permanent account storage. Changes reset after navigation or page reload.</p>
+        </main>
+    </div>
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/access-control.js"></script>
+</body>
+</html>
