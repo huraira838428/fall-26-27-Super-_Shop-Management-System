@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Log | Super Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+    <header class="top-header">
+        <a href="overview.html" class="brand"><span class="brand-mark">S</span><span>SUPER<span class="brand-light">SHOP</span></span></a>
+        <div class="header-right">
+            <span class="header-status"><span class="status-dot"></span> System online</span>
+            <div class="profile-chip"><span class="profile-avatar">A</span><span><strong>Admin</strong><small>Administrator</small></span></div>
+            <button type="button" class="logout-btn" onclick="logout()">Log out <span aria-hidden="true">↗</span></button>
+        </div>
+    </header>
+    <div class="dashboard-shell">
+        <aside class="sidebar">
+            <div class="sidebar-label">WORKSPACE</div>
+            <a href="overview.html" class="nav-item nav-item-link "><span class="nav-icon">▦</span> Overview</a>
+            <a href="access-control.html" class="nav-item nav-item-link "><span class="nav-icon">♙</span> Access Control</a>
+            <a href="activity-log.html" class="nav-item nav-item-link active"><span class="nav-icon">◷</span> Activity Log</a>
+            <div class="sidebar-bottom"><div class="sidebar-help-icon">?</div><div><strong>Need help?</strong><small>Contact system support</small></div></div>
+        </aside>
+        <main class="main-content">
+            <div class="page-heading-row"><div><p class="eyebrow">SYSTEM HISTORY</p><h1>Activity Log</h1><p class="muted">Review user actions and important system events.</p></div><button type="button" class="btn btn-light" onclick="clearLog()">Clear activity log</button></div>
+            <div class="activity-stats">
+                <div class="mini-stat"><span class="mini-stat-icon">◷</span><div><strong id="logTotal">0</strong><small>Total events</small></div></div>
+                <div class="mini-stat"><span class="mini-stat-icon">♙</span><div><strong id="logUserEvents">0</strong><small>User events</small></div></div>
+                <div class="mini-stat"><span class="mini-stat-icon">⚙</span><div><strong id="logSystemEvents">0</strong><small>System events</small></div></div>
+            </div>
+            <article class="panel activity-panel">
+                <div class="panel-title"><div><h3>All activity</h3><p>Newest events appear first</p></div><span class="count-pill" id="logCount">0 entries</span></div>
+                <div class="search-bar activity-filters"><input type="text" id="logSearch" name="activity-search-field" placeholder="Search activity or user" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none"><select id="logTypeFilter" onchange="renderLog()"><option value="All">All activity types</option><option value="User">User</option><option value="Security">Security</option><option value="Sales">Sales</option><option value="System">System</option></select></div>
+                <div id="logBoard" class="log-board"></div>
+            </article>
+            <p class="prototype-note">Activity entries are kept in the JavaScript array for this page only. Reloading the page restores the sample log.</p>
+        </main>
+    </div>
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/activity-log.js"></script>
+</body>
+</html>

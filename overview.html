@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overview | Super Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+    <header class="top-header">
+        <a href="overview.html" class="brand"><span class="brand-mark">S</span><span>SUPER<span class="brand-light">SHOP</span></span></a>
+        <div class="header-right">
+            <span class="header-status"><span class="status-dot"></span> System online</span>
+            <div class="profile-chip"><span class="profile-avatar">A</span><span><strong>Admin</strong><small>Administrator</small></span></div>
+            <button type="button" class="logout-btn" onclick="logout()">Log out <span aria-hidden="true">↗</span></button>
+        </div>
+    </header>
+    <div class="dashboard-shell">
+        <aside class="sidebar">
+            <div class="sidebar-label">WORKSPACE</div>
+            <a href="overview.html" class="nav-item nav-item-link active"><span class="nav-icon">▦</span> Overview</a>
+            <a href="access-control.html" class="nav-item nav-item-link "><span class="nav-icon">♙</span> Access Control</a>
+            <a href="activity-log.html" class="nav-item nav-item-link "><span class="nav-icon">◷</span> Activity Log</a>
+            <div class="sidebar-label">OTHER DASHBOARDS</div>
+            <a href="manager.html" class="nav-item nav-item-link"><span class="nav-icon">♧</span> Manager Dashboard</a>
+            <a href="index-pos-customer.html" class="nav-item nav-item-link"><span class="nav-icon">▣</span> POS-Customer Dashboard</a>
+            <a href="Index-Inventory.html" class="nav-item nav-item-link"><span class="nav-icon">▤</span> Inventory Dashboard</a>
+            <div class="sidebar-bottom"><div class="sidebar-help-icon">?</div><div><strong>Need help?</strong><small>Contact system support</small></div></div>
+        </aside>
+        <main class="main-content">
+            <div class="page-heading-row">
+                <div><p class="eyebrow">YOUR BUSINESS AT A GLANCE</p><h1>Overview</h1><p class="muted">Welcome back. Here's what's happening in your shop today.</p></div>
+                <div class="date-chip"><span>▦</span><span id="todayLabel">Today</span></div>
+            </div>
+
+            <div class="section-heading"><div><h2>Business snapshot</h2><p>Key numbers from your shop operations</p></div><span class="live-label"><span class="status-dot"></span> Demo data</span></div>
+            <div class="stats-grid">
+                <article class="stat-card"><div class="stat-top"><span class="stat-icon green-icon">৳</span><span class="stat-trend positive">+12.8%</span></div><p class="stat-label">Total Sales</p><div class="stat-number" id="statSales">৳0</div><p class="stat-foot">Compared with last week</p></article>
+                <article class="stat-card"><div class="stat-top"><span class="stat-icon blue-icon">▤</span><span class="stat-trend positive">+8.2%</span></div><p class="stat-label">Total Orders</p><div class="stat-number" id="statOrders">0</div><p class="stat-foot">Orders processed this month</p></article>
+                <article class="stat-card"><div class="stat-top"><span class="stat-icon purple-icon">▣</span><span class="stat-trend neutral">In stock</span></div><p class="stat-label">Products</p><div class="stat-number" id="statProducts">0</div><p class="stat-foot">Products in the catalogue</p></article>
+                <article class="stat-card"><div class="stat-top"><span class="stat-icon orange-icon">♙</span><span class="stat-trend positive">Active</span></div><p class="stat-label">Active Users</p><div class="stat-number" id="statActiveUsers">0</div><p class="stat-foot">Enabled system accounts</p></article>
+            </div>
+
+            <div class="section-heading sales-heading"><div><h2>Sales performance</h2><p>Daily sales for the last 7 days</p></div><div class="period-chip">Last 7 days <span>⌄</span></div></div>
+            <div class="content-grid">
+                <article class="panel sales-panel">
+                    <div class="panel-topline"><div><span class="panel-kicker">WEEKLY REVENUE</span><div class="sales-total" id="weeklySales">৳0</div></div><span class="growth-pill">↗ 12.8% <small>vs previous week</small></span></div>
+                    <div id="salesChart" class="sales-chart" aria-label="Daily sales chart"></div>
+                    <div class="chart-legend"><span><i></i> Sales revenue (৳)</span><span id="salesChartNote">7 days overview</span></div>
+                </article>
+                <article class="panel summary-panel">
+                    <div class="panel-title"><div><h3>Sales summary</h3><p>Performance overview</p></div><span class="more-dot">•••</span></div>
+                    <div class="summary-line"><span>Average order value</span><strong id="averageOrder">৳0</strong></div>
+                    <div class="summary-line"><span>Today's orders</span><strong id="todayOrders">0</strong></div>
+                    <div class="summary-line"><span>Low stock products</span><strong id="lowStockCount" class="warning-text">0</strong></div>
+                    <div class="summary-line"><span>Total team members</span><strong id="teamCount">0</strong></div>
+                    <div class="summary-note"><span>✦</span><p>Keep monitoring sales and stock levels to make better business decisions.</p></div>
+                </article>
+            </div>
+
+            <div class="section-heading recent-heading"><div><h2>Recent activity</h2><p>Latest actions across the system</p></div><a class="text-button" href="activity-log.html">View activity log →</a></div>
+            <div class="panel table-panel"><div class="table-wrapper"><table class="data-table"><thead><tr><th>ACTIVITY</th><th>USER</th><th>TYPE</th><th>TIME</th></tr></thead><tbody id="recentActivityBody"></tbody></table></div></div>
+            <p class="prototype-note">Prototype notice: data is stored in JavaScript arrays only. Changes are temporary and will reset after a page reload or when you open another HTML page.</p>
+        </main>
+    </div>
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/overview.js"></script>
+</body>
+</html>
