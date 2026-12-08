@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Dashboard | SuperShop</title>
+
+    <link rel="stylesheet" href="css/manager-style.css">
+
+    <script src="js/common.js" defer></script>
+    <script src="js/sales-dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>SuperShop Management Suite</h1>
+        <p>Sales Management Dashboard</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="manager.html">Manager</a>
+        <a href="employee-tracker.html">Employee Tracker</a>
+        <a href="profit-analyzer.html">Profit Analyzer</a>
+        <a href="sales-dashboard.html">Sales Dashboard</a>
+
+        <button type="button" class="logout-btn" onclick="logout()">Logout</button>
+    </nav>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <h2>Live Sales Dashboard</h2>
+            <p>Record and monitor customer sales.</p>
+        </section>
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <h3>Total Orders</h3>
+                <p id="totalOrders">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Sales</h3>
+                <p id="totalSales">৳0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Cash Payments</h3>
+                <p id="cashPayments">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Online Payments</h3>
+                <p id="onlinePayments">0</p>
+            </div>
+
+        </section>
+
+        <section class="card">
+            <h3>Add New Sales Record</h3>
+
+            <form id="salesForm" onsubmit="return addSalesRecord()">
+
+                <fieldset>
+                    <legend>Customer Information</legend>
+
+                    <label for="customerName">Customer Name:</label>
+                    <input type="text" id="customerName" placeholder="Enter customer name" required>
+                    <span id="customerNameError" class="error"></span>
+
+                    <label for="customerEmail">Customer Email:</label>
+                    <input type="email" id="customerEmail" placeholder="Enter email address">
+
+                    <label for="customerPhone">Phone Number:</label>
+                    <input type="tel" id="customerPhone" placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}" required>
+
+                </fieldset>
+
+                <fieldset>
+                    <legend>Product Information</legend>
+
+                    <label for="saleProduct">Product Name:</label>
+                    <input type="text" id="saleProduct" placeholder="Enter product name" required>
+
+                    <label for="saleCategory">Product Category:</label>
+                    <select id="saleCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">Food</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Personal Care">Personal Care</option>
+                        <option value="Household">Household</option>
+                        <option value="Others">Others</option>
+                    </select>
+
+                    <label for="salePrice">Unit Price (৳):</label>
+                    <input type="number" id="salePrice" min="0.01" step="0.01" required>
+
+                    <label for="saleQuantity">Quantity:</label>
+                    <input type="number" id="saleQuantity" min="1" max="10000" required>
+
+                    <label for="saleDate">Sales Date:</label>
+                    <input type="date" id="saleDate" required>
+
+                    <label for="saleTime">Sales Time:</label>
+                    <input type="time" id="saleTime">
+
+                </fieldset>
+
+                <fieldset>
+                    <legend>Payment Information</legend>
+
+                    <p>Payment Method:</p>
+
+                    <label>
+                        <input type="radio" name="paymentMethod" value="Cash" required>
+                        Cash
+                    </label>
+
+                    <label>
+                        <input type="radio" name="paymentMethod" value="Online">
+                        Online
+                    </label>
+
+                    <label>
+                        <input type="radio" name="paymentMethod" value="Card">
+                        Card
+                    </label>
+
+                    <p>Additional Services:</p>
+
+                    <label>
+                        <input type="checkbox" id="homeDelivery">
+                        Home Delivery
+                    </label>
+
+                    <label>
+                        <input type="checkbox" id="customerMembership">
+                        Customer Membership
+                    </label>
+
+                    <label for="customerNote">Customer Note:</label>
+                    <textarea id="customerNote" placeholder="Enter additional information"></textarea>
+
+                    <label>
+                        <input type="checkbox" id="salesAgreement">
+                        I confirm that the sales information is correct.
+                    </label>
+
+                </fieldset>
+
+                <p id="salesError" class="error"></p>
+
+                <button type="submit">
+                    Add Sales Record
+                </button>
+
+                <button type="reset">
+                    Reset
+                </button>
+
+            </form>
+        </section>
+
+        <section class="card">
+            <h3>Sales Records</h3>
+
+            <label for="searchSales">Search Sales:</label>
+            <input type="text" id="searchSales" placeholder="Search customer or product">
+
+            <label for="paymentFilter">Filter Payment:</label>
+            <select id="paymentFilter">
+                <option value="All">All Payments</option>
+                <option value="Cash">Cash</option>
+                <option value="Online">Online</option>
+                <option value="Card">Card</option>
+            </select>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Date</th>
+                            <th>Payment</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="salesTableBody"></tbody>
+
+                </table>
+
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Sales Notice Board</h3>
+
+            <div class="notice-board">
+
+                <div class="notice">
+                    <h4>Sales Reminder</h4>
+                    <p>Record every customer transaction accurately.</p>
+                </div>
+
+                <div class="notice">
+                    <h4>Payment Reminder</h4>
+                    <p>Verify payment before completing an order.</p>
+                </div>
+
+                <div class="notice">
+                    <h4>Stock Reminder</h4>
+                    <p>Check product availability before confirming sales.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 SuperShop Management System</p>
+    </footer>
+
+</body>
+
+</html>
